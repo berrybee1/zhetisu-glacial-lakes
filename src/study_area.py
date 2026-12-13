@@ -166,8 +166,6 @@ def main():
           f"({glaciers['glac_id'].nunique()} unique glaciers)")
     print(f"Study area (Kazakh side):    {study_area['area_km2'].iloc[0]:.0f} km²")
     print(f"Sub-basins in study area:    {len(basins)}")
-    print(f"Next: open {FIGURES / 'study_area.png'} and write the river name "
-          f"for each basin_no into {PROCESSED / 'basins.csv'}.")
 
 
 if __name__ == "__main__":
