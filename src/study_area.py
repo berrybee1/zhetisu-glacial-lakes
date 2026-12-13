@@ -120,8 +120,8 @@ def save_outputs(study_area, basins, glaciers):
     # Map
     fig, ax = plt.subplots(figsize=(10, 6))
     basins_ll = basins.to_crs(LONLAT)
-    basins_ll.plot(ax=ax, facecolor="none", edgecolor="grey", linewidth=0.6)
-    study_area.to_crs(LONLAT).plot(ax=ax, color="lightblue", alpha=0.6)
+    basins_ll.plot(ax=ax, column="basin_no", cmap="tab20", alpha=0.5,
+                   edgecolor="black", linewidth=0.4)
     glaciers.to_crs(LONLAT).plot(ax=ax, color="white", edgecolor="steelblue", linewidth=0.2)
     for _, row in basins_ll.iterrows():
         p = row.geometry.representative_point()
