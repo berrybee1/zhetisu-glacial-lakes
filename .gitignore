@@ -221,3 +221,33 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ---- Project-specific rules (Zhetysu Glacial Lakes) ----
+# Raw and derived data are large and can be re-downloaded: never commit them.
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Model weights (GLO checkpoints, our fine-tuned models)
+models/*
+!models/.gitkeep
+*.pt
+*.pth
+*.ckpt
+*.h5
+*.onnx
+
+# Large geodata files, wherever they end up
+*.tif
+*.tiff
+*.zip
+
+# Python / Jupyter / OS clutter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+
+# Secrets (Earth Engine credentials live in ~/.config/earthengine, not here)
+.env
